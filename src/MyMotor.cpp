@@ -27,7 +27,7 @@ long Motor::getCount() // Get the current count from the encoder
 
 double Motor::getVelocity() // Get the velocity of the encoder
 {
-    th = _encoder.getCount() / 4 * 2 * PI / _ENC_RES; // motor angular position in radians
+    th = (_encoder.getCount() / 4.0) * 2.0 * PI / _ENC_RES;
     if (micros() - w_time >= 10 * 1e3)           // Velocity is calculated every 10ms
     {
         w_raw = (th - th_prev) / ((micros() - w_time) * 1e-6); // Calculate the unfiltered velocity
@@ -40,6 +40,8 @@ double Motor::getVelocity() // Get the velocity of the encoder
 
 void Motor::send_pwm(double motor_cmd)
 {
+    motor_cmd = constrain(motor_cmd, -4095.0, 4095.0);
+    
     if (motor_cmd < 0)
     {
         ledcWrite(_MOTA, 1);
